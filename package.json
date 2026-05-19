@@ -1,0 +1,17 @@
+{
+  "name": "naviqo-root",
+  "version": "1.0.0",
+  "description": "Naviqo microservice-based delivery and logistics platform",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix gateway && npm install --prefix services/auth-service && npm install --prefix services/delivery-service && npm install --prefix client",
+    "start": "concurrently \"npm run start --prefix gateway\" \"npm run start --prefix services/auth-service\" \"npm run start --prefix services/delivery-service\" \"npm run dev --prefix client\"",
+    "gateway": "npm run start --prefix gateway",
+    "auth": "npm run start --prefix services/auth-service",
+    "delivery": "npm run start --prefix services/delivery-service",
+    "client": "npm run dev --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
